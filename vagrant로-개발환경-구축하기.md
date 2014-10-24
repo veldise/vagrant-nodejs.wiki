@@ -9,12 +9,12 @@
     * guest O/S : CentOS 6.4
 
 ## 목차/순서
-1. VirtualBox 및 Vagrant 설치
-2. 폴더 생성, 파일 다운로드
-3. 가상머신 생성
-4. 서버 실행 및 확인
-5. VM 환경 설정
-6. git 설정
+1. [VirtualBox, Vagrant 설치](#1-virtualbox-vagrant-%EC%84%A4%EC%B9%98)
+2. [폴더 생성, 파일 다운로드](#2-%ED%8F%B4%EB%8D%94-%EC%83%9D%EC%84%B1-%ED%8C%8C%EC%9D%BC-%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C)
+3. [가상머신 생성](#3-%EA%B0%80%EC%83%81%EB%A8%B8%EC%8B%A0-%EC%83%9D%EC%84%B1)
+4. [서버 실행 및 확인](#4-%EC%84%9C%EB%B2%84-%EC%8B%A4%ED%96%89-%EB%B0%8F-%EC%84%A4%EC%B9%98-%ED%99%95%EC%9D%B8)
+5. [VM 환경 설정](#5-vm-%ED%99%98%EA%B2%BD-%EC%84%A4%EC%A0%95)
+6. [git 설정](#6-git-%EC%84%A4%EC%A0%95)
 
 
 ---
