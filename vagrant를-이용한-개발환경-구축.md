@@ -50,8 +50,8 @@
 * VirtualBox에서 생성된 VM을 확인하고 실행합니다.
 * 이후 PuTTy등의 프로그램으로 접속합니다.
     - 계정 정보
-        + ID/PW : root/vagrant
-        + ID/PW : vagrant/vagrant
+        + ID / PW : root / vagrant
+        + ID / PW : vagrant / vagrant
 * 프로그램들이 잘 설치되었는지 확인합니다.
 ```bash
 python -V            # Python
