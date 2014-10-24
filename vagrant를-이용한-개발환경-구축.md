@@ -101,6 +101,8 @@
 #### port forwarding 중 vagrant up 실패
 1. vagrant up 시 port forward error 가 난다면 이미 잡혀있는 경우입니다.
 2. VagrantFile의 # port forwar부분을 주석처리 해주세요.
+	- config.vm.network "forwarded_port", guest: 8080, host: 8080
+    - config.vm.network "forwarded_port", guest: 3030, host: 3030
 3. vagrant up 실행
 
 #### vagrant 재설치 후 vagrant up 실패
