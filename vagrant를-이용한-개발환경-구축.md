@@ -1,118 +1,116 @@
-### 개요
+## 개요
 * vagrant를 이용한 개발 환경 구축
 
-### 작업 환경
+## 목차
+1. 환경설정
+2. VirtualBox 및 Vagrant 설치
+3. 가상머신 생성
+4. 서버 실행 및 확인
+5. VM 환경 설정
+6. git 설정
+
+## 작업 환경
 * Windows 7
 * Windows 8.0
 * Windows 8.1
-* Oracle VM : ver 4.3.18
+* VirtualBox : ver 4.3.18
 * Vagrant : ver 1.6.3
-* guest : CentOS 6.4
+* guest O/S : CentOS 6.4
 
 ---
 
-### 환경설정
-* VM과 연동할 공유폴더를 생성
-	- ex)C:\workspace
-* 생성한 공유 폴더안에 환경설정을 위한 vagrant File을 다운 받습니다.
-	* https://github.com/veldise/vagrant-nodejs
-* 다운받은 압축 파일을 공유폴더내에서 압축을 해제합니다.
-    - Vagrnatfile
-    - README.md
-    - taz 폴더
-
-### 확인사항
-* Oracle VM 과 Vagrant가 미 설치 경우
-    * Oracle VM : ver 4.3.18 설치
-    * Vagrant : ver 1.6.3 설치
-* Oracle VM 과 Vagrant가 설치 경우
-    * 사용중인 Oracle VM 과 Vagrant 버전을 확인합니다.
-    * 버전이 다르다면 버전에 맞게 업데이트 또는 재설치 해주시기 바랍니다.
-	* Vagrantfile 의 vm.box를 확인해주시기 바랍니다.
-		* config.vm.box = "CentOS-6.4-x86_64"
+## 1. 환경설정
+* VM과 연동할 공유폴더를 생성합니다.
+	- ex) D:\workspace
+* 생성한 폴더 안에 vagrant 수행을 위한 파일들을 다운받습니다.
+	* https://github.com/veldise/vagrant-nodejs/archive/master.zip
+* 다운받은 파일을 생성한 폴더에 압축 해제합니다.
 
 ---
 
-### Oracle VM 밒 Vagrant 설치
-* Oracle VM VirtualBox 다운 로드 및 설치
+## 2. VirtualBox, Vagrant 설치
+* Oracle VM VirtualBox 다운로드 및 설치
 	- https://www.virtualbox.org/
 * Vagrant 다운로드 및 설치
 	- http://downloads.vagrantup.com/
 
-### 가상머신 생성
-* 새로운 공유 폴더 생성 경우
-	- cmd(명령어 프롬프트) 실행
-	- 설정한 공유 폴더로 이동
-	- 명령어 : vagrant up 실행
-* 사용중인 공유 폴더 유지하는 경우
-    * vm.box 정보가 동일해야 합니다.
-        - cmd(명령어 프롬프트) 실행
-        - 사용중인 공유폴더롤 이동
-        - 명령어 : vagrant provision 실행
+## 3. 가상머신 생성
+* 명령어 프롬프트(cmd)를 실행합니다.
+    ```Windows + R```, ```cmd``` 입력 후 실행
+* Vagrantfile 위치로 이동합니다. (앞서 다운받은 파일을 압축 해제한 폴더 위치)
+    ```
+    cd d:
+    cd workspace
+    ```
+* vagrant up을 수행합니다,
+    ```
+    vagrant up
+    ```
+* 수행이 끝나면 VM을 다음 명령어로 종료합니다.
+	```
+    vagrant halt
+    ```
 
 ---
 
-### 서버 실행 및 확인
-* 생성한 vm을 실행 후 로그인 합니다.
-	- ssh 로그인
+## 4. 서버 실행 및 설치 확인
+* VirtualBox에서 생성된 VM을 확인하고 실행합니다.
+* 이후 PuTTy등의 프로그램으로 접속합니다.
+	- 계정 정보
 		+ ID/PW : root/vagrant
 		+ ID/PW : vagrant/vagrant
-* Python을 확인합니다.
-``` python -v```
+* 프로그램들이 잘 설치되었는지 확인합니다.
+	```bash
+    python -V            # Python
+    node -v              # Node.js
+    protoc --version     # Protocol Buffer
+    mongo --version      # MongoDB
+    ```
 
-* Node.js를 확인합니다.
-``` node -v```
+## 5. VM 환경 설정
+### 공유 폴더 설정
+* ※ 아래 내용은 root 권한으로 수행해야 합니다.
+* mount 명령어로 공유폴더를 연결합니다.
+	+ ```mount -t vboxsf workspace /workspace```
+* vim을 실행 합니다.
+    + ```vi /etc/rc.d/rc.local```
+* 아래 내용을 추가합니다.
+    + ```mount -t vboxsf workspace /workspace```
+* 차후 VM을 재실행하여 공유폴더가 자동으로 공유되는지 확인힙니다.
 
-* Protobuf를 확인합니다.
-``` protoc --version ```
+## 6. git 설정
+### ssh key 생성
+1. ssh key를 생성합니다.
+	- ```ssh-keygen -t rsa```
+2. ~/.ssh/id_rsa.pub 파일의 내용을 복사합니다.
+    - ```cat id_rsa.pub```
+3. 복사한 내용을 Github에 등록합니다.
+    1. settings -> SSH Keys -> Add SSH key
+    2. Title 입력 -> Key에 복사한 키를 입력 -> Add key
 
-* mongo를 확인합니다.
-```  mongo --version```
+### git 계정 설정
+* 아래와 같이 이름과 이메일을 설정합니다.
+	```bash
+    git config --global user.name "이름"
+    git config --global user.email "이메일"
+    ```
 
-#### VM 환경 설정
-* root 로그인한 경우 sudo 명령어는 필요 없습니다.
-* 공유 폴더 설정
-	- sudo mount -t vboxsf workspace /home/vagrant/workspace
-	- 폴더 공유되었는지 확인 합니다.
-	- vim을 실행 합니다. vi sudo /etc/rc.d/rc.local
-		+ touch /var/lock/subsys/local 아래 mount 명령어를 추가합니다.
-		+ mount -t vboxsf workspace /home/vagrant/workspace
-	- vm 재실행 하여 공유폴더 mount가 자동으로 되는지 확인힙니다.
-* ssh-key 생성
-	1. ssh-keygen -t rsa
-	2. cd ~/.ssh이동하여 ssh key 생성 되었는지 확인합니다.
-	3. key가 정상적으로 생성 되었다면 vi 또는 cat을 사용하여 id_rsa.pub의 키를 복사합니다.
-		- vi id_rsa.pub or cat id_rsa.pub
-* git 설정
-	1. 복사한 id_rsa.pub를 git hub에 등록합니다.
-		1.settings -> SSH Keys -> Add SSH key
-		2.Title에 아이디(멜주소)입력 -> Key에 복사한 키를 입력하고 Add key클릭
-	2.git config를 설정
-		1.home에서 vi .gitconfig 파일은 open합니다.
-		2.[user]라는 부분이 있는지 없는 경우 아래와 같이 추가합니다.
-			```[user]
-            		name = [이름]
-                    email = [github 사용 email]
-            ```
-            
 ---
 
 ### 설치 주의사항
 #### port forwarding 중 vagrant up 실패
 1. vagrant up 시 port forward error 가 난다면 이미 잡혀있는 경우입니다.
-2. VagrantFile의 # port forwar부분을 주석처리 해주세요.
-	- config.vm.network "forwarded_port", guest: 8080, host: 8080
-    - config.vm.network "forwarded_port", guest: 3030, host: 3030
-3. vagrant up 실행
+2. Vagrantfile의 port forward 부분을 아래와 같이 주석처리 해주세요.
+	```ruby
+	# config.vm.network "forwarded_port", guest: 8080, host: 8080
+    # config.vm.network "forwarded_port", guest: 3030, host: 3030
+    ```
 
 #### vagrant 재설치 후 vagrant up 실패
-1. vagrant 재설치시 내부적으로 PATH 못찾아 나는 오류입니다.
-2. vagrant를 repair 해주시기 바랍니다.
-3. 재부팅 해주시고
-4. vagrant up 실행
+1. vagrant 재설치시 내부적으로 PATH를 찾지 못해 발생하는 오류입니다.
+2. vagrant를 제어판 > 프로그램 추가/제거 에서 repair 해주시기 바랍니다.
 
 #### VM 환경 설정 주의사항
 1. Problem: Can’t mount shared folder. Mount command return protocol error.
-2. Oracle VM에 해당 박스에 공유 폴더 설정이 맞게 되었는지 확인해주시기 바랍니다.
-3. 잘못 설정 되어있다면 재실행후 VM을 재실행 해주시기 바랍니다.
-4. 공유폴더 mount 되었는지 확인합니다.
+2. VirtualBox VM에서 공유 폴더 설정이 맞게 되었는지 확인해주시기 바랍니다.
+3. 잘못 설정되어 있다면 다시 설정 후 VM을 재실행 해주시기 바랍니다.
