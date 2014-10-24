@@ -21,18 +21,18 @@
 
 ## 1. 환경설정
 * VM과 연동할 공유폴더를 생성합니다.
-	- ex) D:\workspace
+    - ex) D:\workspace
 * 생성한 폴더 안에 vagrant 수행을 위한 파일들을 다운받습니다.
-	* https://github.com/veldise/vagrant-nodejs/archive/master.zip
+    * https://github.com/veldise/vagrant-nodejs/archive/master.zip
 * 다운받은 파일을 생성한 폴더에 압축 해제합니다.
 
 ---
 
 ## 2. VirtualBox, Vagrant 설치
 * Oracle VM VirtualBox 다운로드 및 설치
-	- https://www.virtualbox.org/
+    - https://www.virtualbox.org/
 * Vagrant 다운로드 및 설치
-	- http://downloads.vagrantup.com/
+    - http://downloads.vagrantup.com/
 
 ## 3. 가상머신 생성
 * 명령어 프롬프트(cmd)를 실행합니다.
@@ -47,7 +47,7 @@
     vagrant up
     ```
 * 수행이 끝나면 VM을 다음 명령어로 종료합니다.
-	```
+    ```
     vagrant halt
     ```
 
@@ -56,11 +56,11 @@
 ## 4. 서버 실행 및 설치 확인
 * VirtualBox에서 생성된 VM을 확인하고 실행합니다.
 * 이후 PuTTy등의 프로그램으로 접속합니다.
-	- 계정 정보
-		+ ID/PW : root/vagrant
-		+ ID/PW : vagrant/vagrant
+    - 계정 정보
+        + ID/PW : root/vagrant
+        + ID/PW : vagrant/vagrant
 * 프로그램들이 잘 설치되었는지 확인합니다.
-	```bash
+    ```bash
     python -V            # Python
     node -v              # Node.js
     protoc --version     # Protocol Buffer
@@ -71,7 +71,7 @@
 ### 공유 폴더 설정
 * ※ 아래 내용은 root 권한으로 수행해야 합니다.
 * mount 명령어로 공유폴더를 연결합니다.
-	+ ```mount -t vboxsf workspace /workspace```
+    + ```mount -t vboxsf workspace /workspace```
 * vim을 실행 합니다.
     + ```vi /etc/rc.d/rc.local```
 * 아래 내용을 추가합니다.
@@ -81,7 +81,7 @@
 ## 6. git 설정
 ### ssh key 생성
 1. ssh key를 생성합니다.
-	- ```ssh-keygen -t rsa```
+    - ```ssh-keygen -t rsa```
 2. ~/.ssh/id_rsa.pub 파일의 내용을 복사합니다.
     - ```cat id_rsa.pub```
 3. 복사한 내용을 Github에 등록합니다.
@@ -90,7 +90,7 @@
 
 ### git 계정 설정
 * 아래와 같이 이름과 이메일을 설정합니다.
-	```bash
+    ```bash
     git config --global user.name "이름"
     git config --global user.email "이메일"
     ```
@@ -101,8 +101,8 @@
 #### port forwarding 중 vagrant up 실패
 1. vagrant up 시 port forward error 가 난다면 이미 잡혀있는 경우입니다.
 2. Vagrantfile의 port forward 부분을 아래와 같이 주석처리 해주세요.
-	```ruby
-	# config.vm.network "forwarded_port", guest: 8080, host: 8080
+    ```ruby
+    # config.vm.network "forwarded_port", guest: 8080, host: 8080
     # config.vm.network "forwarded_port", guest: 3030, host: 3030
     ```
 
