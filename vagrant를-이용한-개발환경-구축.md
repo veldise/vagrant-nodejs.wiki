@@ -36,20 +36,13 @@
 
 ## 3. 가상머신 생성
 * 명령어 프롬프트(cmd)를 실행합니다.
-    ```Windows + R```, ```cmd``` 입력 후 실행
+    + ```Windows + R```, ```cmd``` 입력 후 실행
 * Vagrantfile 위치로 이동합니다. (앞서 다운받은 파일을 압축 해제한 폴더 위치)
-    ```
-    cd d:
-    cd workspace
-    ```
+    + ```cd d:\workspace```
 * vagrant up을 수행합니다,
-    ```
-    vagrant up
-    ```
+    + ```vagrant up```
 * 수행이 끝나면 VM을 다음 명령어로 종료합니다.
-    ```
-    vagrant halt
-    ```
+    + ```vagrant halt```
 
 ---
 
@@ -60,12 +53,12 @@
         + ID/PW : root/vagrant
         + ID/PW : vagrant/vagrant
 * 프로그램들이 잘 설치되었는지 확인합니다.
-    ```bash
-    python -V            # Python
-    node -v              # Node.js
-    protoc --version     # Protocol Buffer
-    mongo --version      # MongoDB
-    ```
+```bash
+python -V            # Python
+node -v              # Node.js
+protoc --version     # Protocol Buffer
+mongo --version      # MongoDB
+```
 
 ## 5. VM 환경 설정
 ### 공유 폴더 설정
@@ -90,10 +83,10 @@
 
 ### git 계정 설정
 * 아래와 같이 이름과 이메일을 설정합니다.
-    ```bash
-    git config --global user.name "이름"
-    git config --global user.email "이메일"
-    ```
+```bash
+git config --global user.name "이름"
+git config --global user.email "이메일"
+```
 
 ---
 
@@ -101,10 +94,10 @@
 #### port forwarding 중 vagrant up 실패
 1. vagrant up 시 port forward error 가 난다면 이미 잡혀있는 경우입니다.
 2. Vagrantfile의 port forward 부분을 아래와 같이 주석처리 해주세요.
-    ```ruby
-    # config.vm.network "forwarded_port", guest: 8080, host: 8080
-    # config.vm.network "forwarded_port", guest: 3030, host: 3030
-    ```
+```ruby
+# config.vm.network "forwarded_port", guest: 8080, host: 8080
+# config.vm.network "forwarded_port", guest: 3030, host: 3030
+```
 
 #### vagrant 재설치 후 vagrant up 실패
 1. vagrant 재설치시 내부적으로 PATH를 찾지 못해 발생하는 오류입니다.
