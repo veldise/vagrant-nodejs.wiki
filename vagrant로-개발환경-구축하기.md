@@ -114,3 +114,14 @@ git config --global user.email "이메일"
 1. Problem: Can’t mount shared folder. Mount command return protocol error.
 2. VirtualBox VM에서 공유 폴더 설정이 맞게 되었는지 확인해주시기 바랍니다.
 3. 잘못 설정되어 있다면 다시 설정 후 VM을 재실행 해주시기 바랍니다.
+
+#### could not detect VirtualBox 에러 발생시
+```
+Vagrant could not detect VirtualBox! Make sure VirtualBox is properly installed.
+
+Vagrant uses the `VBoxManage` binary that ships with VirtualBox, and requires
+this to be available on the PATH. If VirtualBox is installed, please find the
+`VBoxManage` binary and add it to the PATH environmental variable.
+```
+다음 내용을 참조하세요. (추후 문서 수정)  
+http://stackoverflow.com/questions/25963870/windows-8-1-vagrant-could-not-detect-virtualbox-make-sure-virtualbox-is-proper
